@@ -1,0 +1,119 @@
+---
+title: "Self-host IT Tools on your server using Docker now"
+description: "Deploy IT Tools using Docker from Docker Hub or GitHub Packages. Configure environment variables and explore community platforms like Cloudron and Tipi."
+---
+
+IT Tools is distributed as a pre-built Docker image, making it straightforward to run on any server, homelab, or cloud VM. The container serves the static app through nginx on port 80 and requires no database or external services. You can pull from Docker Hub or GitHub Container Registry, and several community platforms offer one-click installs if you prefer a managed approach.
+
+## Quick start
+
+<Steps>
+  <Step title="Pull and run the container">
+    Choose an image source and run the container. Both images are identical in content — Docker Hub is the primary registry, and GitHub Packages (`ghcr.io`) is the mirror.
+
+    <CodeGroup>
+      ```bash Docker Hub
+      docker run -d --name it-tools --restart unless-stopped -p 8080:80 corentinth/it-tools:latest
+      ```
+
+      ```bash GitHub Packages
+      docker run -d --name it-tools --restart unless-stopped -p 8080:80 ghcr.io/corentinth/it-tools:latest
+      ```
+    </CodeGroup>
+
+    <Note>
+      The app listens on **port 80 inside the container**. The `-p 8080:80` flag maps it to port 8080 on your host. Change `8080` to any available port you prefer.
+    </Note>
+  </Step>
+
+  <Step title="Open IT Tools in your browser">
+    Navigate to `http://localhost:8080` (or whichever host port you chose). You should see the IT Tools interface with all utilities available immediately — no login or configuration required.
+  </Step>
+
+  <Step title="(Optional) Configure environment variables">
+    Pass build-time environment variables with `-e` flags to enable analytics or adjust app behavior. See the [Environment variables](#environment-variables) section below for the full list.
+
+    ```bash
+    docker run -d --name it-tools --restart unless-stopped -p 8080:80 \
+      -e VITE_TRACKER_ENABLED=true \
+      -e VITE_PLAUSIBLE_DOMAIN=it-tools.example.com \
+      -e VITE_PLAUSIBLE_API_HOST=https://plausible.example.com \
+      corentinth/it-tools:latest
+    ```
+  </Step>
+</Steps>
+
+## Community platforms
+
+If you manage a self-hosted app platform, these integrations package IT Tools with a one-click install experience:
+
+<CardGroup cols={3}>
+  <Card title="Cloudron" icon="cloud" href="https://www.cloudron.io/store/tech.ittools.cloudron.html">
+    Install from the Cloudron app store. Handles updates, backups, and reverse proxying automatically.
+  </Card>
+  <Card title="Tipi" icon="server" href="https://www.runtipi.io/docs/apps-available">
+    Available in the Tipi app catalog. Runs alongside your other self-hosted apps on a single machine.
+  </Card>
+  <Card title="Unraid" icon="hard-drive" href="https://unraid.net/community/apps?q=it-tools">
+    Find IT Tools in the Unraid Community Applications store for NAS and home server deployments.
+  </Card>
+</CardGroup>
+
+## Environment variables
+
+IT Tools reads the following environment variables at build time (via Vite). When running the official pre-built Docker image, these values are baked in at image build time — pass them at `docker run` if you are building your own image from source.
+
+<Warning>
+  Because this is a static site built with Vite, environment variables are embedded into the JavaScript bundle during the build step. The official `corentinth/it-tools:latest` image is pre-built, so passing `-e` flags to `docker run` will **only** take effect if you build the image yourself with those variables set at build time.
+</Warning>
+
+| Variable | Type | Default | Description |
+|---|---|---|---|
+| `VITE_TRACKER_ENABLED` | boolean | `false` | Enables the Plausible analytics tracker. Set to `true` to activate tracking. |
+| `VITE_PLAUSIBLE_DOMAIN` | string | `""` | The domain sent to Plausible for pageview attribution (e.g. `it-tools.example.com`). Required when tracking is enabled. |
+| `VITE_PLAUSIBLE_API_HOST` | string | `""` | Base URL of your Plausible instance (e.g. `https://plausible.example.com`). Defaults to the Plausible cloud endpoint when left empty. |
+| `VITE_SHOW_BANNER` | boolean | `false` | Renders a top banner in the UI when set to `true`. |
+| `VITE_SHOW_SPONSOR_BANNER` | boolean | `false` | Renders a sponsor banner in the UI when set to `true`. |
+| `BASE_URL` | string | `"/"` | Sets the base path of the app. Useful when serving IT Tools from a sub-path (e.g. `/tools/`). |
+
+## Building from source
+
+If you need to customise the image or bake in specific environment variables, build the Docker image directly from the repository:
+
+```bash
+# Clone the repository
+git clone https://github.com/CorentinTh/it-tools.git
+cd it-tools
+
+# Build with custom environment variables
+docker build \
+  --build-arg VITE_TRACKER_ENABLED=true \
+  --build-arg VITE_PLAUSIBLE_DOMAIN=it-tools.example.com \
+  -t my-it-tools .
+
+# Run your custom image
+docker run -d --name it-tools --restart unless-stopped -p 8080:80 my-it-tools
+```
+
+<Tip>
+  The multi-stage Dockerfile compiles the app with Node.js and then copies the static output into an `nginx:stable-alpine` image. The final image is small and contains only nginx and the built assets — no Node.js runtime in production.
+</Tip>
+
+## Reverse proxy
+
+The nginx configuration inside the container handles client-side routing by redirecting all requests to `index.html`:
+
+```nginx
+server {
+    listen 80;
+    server_name localhost;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
+```
+
+When placing IT Tools behind an external reverse proxy (nginx, Caddy, Traefik, etc.), ensure your proxy also forwards unmatched paths to the container rather than returning a 404, or rely on the container's own nginx to handle it.

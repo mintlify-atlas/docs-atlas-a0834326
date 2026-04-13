@@ -1,0 +1,57 @@
+---
+title: "QR code generation and media utilities in IT Tools"
+description: "Generate QR codes for URLs and text, create Wi-Fi QR codes with SSID and password, produce SVG placeholder images, and record webcam video in the browser."
+---
+
+IT Tools includes a small but practical set of image and media utilities. You can generate scannable QR codes for any URL or text, produce a Wi-Fi QR code that lets anyone connect by scanning with their phone, create SVG placeholder images for mockups, and record video directly from your webcam—all without leaving the browser.
+
+<CardGroup cols={2}>
+  <Card title="QR Code Generator" icon="qrcode">
+    Generate a QR code for any URL or plain text, customize the foreground and background colors, and download the result as an image.
+  </Card>
+  <Card title="WiFi QR Code Generator" icon="qrcode">
+    Generate a QR code that encodes Wi-Fi network credentials. Anyone who scans it connects to the network automatically without typing a password.
+  </Card>
+  <Card title="SVG Placeholder Generator" icon="image">
+    Generate SVG placeholder images with configurable width, height, background color, text color, and label for use in UI mockups and prototypes.
+  </Card>
+  <Card title="Camera Recorder" icon="camera">
+    Capture a still photo or record a video clip directly from your device's webcam or camera and download the result.
+  </Card>
+</CardGroup>
+
+## QR Code Generator
+
+The QR Code Generator supports any URL or free-form text as input. You can adjust:
+
+- **Foreground color** — the dark module color
+- **Background color** — the light module color (supports transparent backgrounds)
+- **Error correction level** — Low, Medium, Quartile, or High, controlling how much of the code can be damaged while remaining scannable
+
+Once generated, download the QR code as a PNG image.
+
+## Wi-Fi QR Code Generator
+
+The Wi-Fi QR Code Generator encodes a network's connection details into a single scannable code. Fill in these fields:
+
+| Field | Description |
+|---|---|
+| SSID | The network name (Service Set Identifier) |
+| Password | The network password (leave blank for open networks) |
+| Encryption | `WPA` / `WPA2`, `WEP`, or `nopass` for open networks |
+| Hidden network | Toggle on if the SSID is not broadcast |
+
+Most Android and iOS devices can scan the resulting code from the camera app to join the network without typing credentials.
+
+## SVG Placeholder Generator
+
+The SVG Placeholder Generator produces lightweight inline SVG images suitable for use in HTML prototypes or design handoffs. Configurable options include:
+
+- **Width and height** in pixels
+- **Background color** (hex or named color)
+- **Text color** for the dimension label rendered inside the placeholder
+- **Font size** of the label text
+
+<Note>
+  The Camera Recorder accesses your device camera through the browser's `getUserMedia` API. No video or image data is uploaded anywhere—everything stays on your device.
+</Note>

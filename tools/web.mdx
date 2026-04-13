@@ -1,0 +1,114 @@
+---
+title: "Web and HTTP developer tools available in IT Tools"
+description: "Encode URLs, parse JWTs, generate OTP codes, look up MIME types, browse HTTP status codes, and parse user-agent strings — all client-side in the browser."
+---
+
+IT Tools groups 18 web-focused utilities under its **Web** category. Whether you need to encode a query string, inspect a JSON Web Token, generate Open Graph meta tags, or look up an HTTP status code, these tools run entirely in your browser with no data sent to any server.
+
+<Note>
+  Every tool in this category executes client-side only. No input you enter is transmitted over the network.
+</Note>
+
+## Tools
+
+<CardGroup cols={2}>
+  <Card title="Encode/decode URL-formatted strings" icon="link">
+    Encode text to URL percent-encoded format or decode it back. Handles all reserved and unsafe characters such as spaces, `&`, `=`, `+`, and Unicode.
+  </Card>
+  <Card title="Escape HTML entities" icon="code">
+    Escape or unescape HTML entities — replaces characters like `<`, `>`, `&`, `"`, and `'` with their named or numeric HTML equivalents, and reverses the process.
+  </Card>
+  <Card title="URL parser" icon="unlink">
+    Parse a URL into its constituent parts: protocol, origin, hostname, port, pathname, query parameters, username, password, and hash fragment.
+  </Card>
+  <Card title="Device information" icon="device-desktop">
+    Display information about the current device and browser: screen dimensions, pixel ratio, color depth, user agent string, and connection type.
+  </Card>
+  <Card title="Basic auth generator" icon="lock">
+    Generate a Base64-encoded HTTP Basic Authentication header from a username and password pair, ready to paste into an `Authorization` header.
+  </Card>
+  <Card title="Open graph meta generator" icon="tags">
+    Generate Open Graph and social-sharing HTML `<meta>` tags for your website, including `og:title`, `og:description`, `og:image`, and Twitter Card equivalents.
+  </Card>
+  <Card title="OTP code generator" icon="device-mobile">
+    Generate and validate time-based one-time passwords (TOTP) for multi-factor authentication. Accepts a secret key and displays the current 6-digit code with its remaining validity window.
+  </Card>
+  <Card title="MIME types" icon="world">
+    Convert MIME types to file extensions and vice-versa. Look up `application/json`, `image/webp`, `video/mp4`, and hundreds of other registered types.
+  </Card>
+  <Card title="JWT parser" icon="key">
+    Parse and decode a JSON Web Token (JWT) and display the decoded header and payload claims in a human-readable table.
+  </Card>
+  <Card title="Keycode info" icon="keyboard">
+    Press any key and instantly see the JavaScript `event.key`, `event.code`, `event.keyCode`, `event.which`, and active modifier flags (Alt, Ctrl, Meta, Shift).
+  </Card>
+  <Card title="Slugify string" icon="abc">
+    Convert any string into a URL-safe, filename-safe slug — removes special characters, strips emoji, collapses whitespace, and lowercases the result.
+  </Card>
+  <Card title="HTML WYSIWYG editor" icon="edit">
+    A feature-rich, online WYSIWYG HTML editor that generates the corresponding HTML source code in real time as you type and format content.
+  </Card>
+  <Card title="User-agent parser" icon="browser">
+    Detect and parse the browser name and version, rendering engine, operating system, CPU architecture, and device type from any user-agent string.
+  </Card>
+  <Card title="HTTP status codes" icon="http">
+    Browse the complete list of HTTP status codes (1xx–5xx), their official names, and a plain-English description of each code's meaning.
+  </Card>
+  <Card title="JSON diff" icon="compare-arrows">
+    Paste two JSON objects side-by-side and highlight the differences between them — added keys, removed keys, and changed values.
+  </Card>
+  <Card title="Outlook Safelink decoder" icon="mailbox">
+    Decode Microsoft Outlook SafeLinks wrapped URLs to reveal the original destination URL hidden inside the `safelinks.protection.outlook.com` redirect.
+  </Card>
+  <Card title="Email normalizer" icon="mail">
+    Normalize email addresses to a canonical format for easier comparison, deduplication, and data cleaning — handles provider-specific rules such as Gmail dot-insensitivity.
+  </Card>
+</CardGroup>
+
+---
+
+## Examples
+
+### URL encoding
+
+Encoding a URL that contains special characters:
+
+```
+Input:   https://example.com/search?q=hello world&lang=en&filter=a>b
+Encoded: https%3A%2F%2Fexample.com%2Fsearch%3Fq%3Dhello%20world%26lang%3Den%26filter%3Da%3Eb
+```
+
+Only the **Encode** mode percent-encodes every character including `/`, `:`, and `?`. Use **Encode URI component** when you only want to encode the value portion of a query parameter.
+
+---
+
+### JWT parser
+
+Paste a JWT and the tool splits it into header and payload sections. Below is an example of what the decoded output looks like for a typical access token:
+
+```json
+// Header
+{
+  "alg": "HS256",
+  "typ": "JWT"
+}
+
+// Payload
+{
+  "sub": "1234567890",
+  "name": "Jane Smith",
+  "email": "jane.smith@example.com",
+  "roles": ["admin", "editor"],
+  "iat": 1700000000,
+  "exp": 1700086400,
+  "jti": "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+}
+```
+
+<Tip>
+  The `iat` (issued at) and `exp` (expiration) timestamps are displayed as both Unix epoch values and their human-readable UTC equivalents, making it easy to check whether a token has expired.
+</Tip>
+
+<Note>
+  JWT parsing is purely client-side. The signature is **not** verified — only the header and payload are base64url-decoded and displayed.
+</Note>

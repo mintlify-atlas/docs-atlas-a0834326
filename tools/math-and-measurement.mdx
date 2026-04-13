@@ -1,0 +1,59 @@
+---
+title: "Math and measurement tools inside the IT Tools app"
+description: "Evaluate math expressions, compute percentages and ETAs, convert temperatures across eight scales, time tasks with a stopwatch, and benchmark snippets."
+---
+
+IT Tools provides a focused set of math and measurement utilities for common numerical tasks: computing expressions, working with percentages, estimating task completion times, converting temperatures, and measuring code performance. All calculations happen instantly in the browser.
+
+<CardGroup cols={2}>
+  <Card title="Math Evaluator" icon="math">
+    Evaluate mathematical expressions including arithmetic, trigonometry, and other functions such as `sqrt`, `sin`, `cos`, `abs`, and more.
+  </Card>
+  <Card title="ETA Calculator" icon="hourglass">
+    Estimate when a long-running task will finish by providing the total amount of work and how much has been completed so far.
+  </Card>
+  <Card title="Percentage Calculator" icon="percentage">
+    Calculate percentages in multiple ways: percentage of a value, value from a percentage, and the percentage change between two values.
+  </Card>
+  <Card title="Chronometer" icon="timer">
+    A precise in-browser stopwatch with lap recording, pause, and resume functionality for timing tasks and experiments.
+  </Card>
+  <Card title="Temperature Converter" icon="temperature">
+    Convert temperatures between Kelvin, Celsius, Fahrenheit, Rankine, Delisle, Newton, Réaumur, and Rømer simultaneously.
+  </Card>
+  <Card title="Benchmark Builder" icon="speed">
+    Compare the execution time of multiple JavaScript code snippets to identify the fastest implementation.
+  </Card>
+</CardGroup>
+
+## Math evaluator expressions
+
+The Math Evaluator accepts natural mathematical notation and evaluates it immediately. It supports the full set of arithmetic operators as well as a wide range of built-in functions.
+
+| Expression | Result |
+|---|---|
+| `(12 * 3.14159) / 2` | `18.84954` |
+| `sqrt(144)` | `12` |
+| `sin(pi / 2)` | `1` |
+| `abs(-42)` | `42` |
+
+Supported functions include trigonometric (`sin`, `cos`, `tan` and their inverses), hyperbolic variants, `sqrt`, `abs`, `log`, and constants like `pi` and `e`.
+
+## Temperature conversion example
+
+Enter a value in any field and the Temperature Converter updates all other scales simultaneously.
+
+| Scale | Value |
+|---|---|
+| Celsius | 100 °C |
+| Fahrenheit | **212 °F** |
+| Kelvin | 373.15 K |
+| Rankine | 671.67 °Ra |
+| Delisle | 0 °De |
+| Newton | 33 °N |
+| Réaumur | 80 °Ré |
+| Rømer | 60 °Rø |
+
+<Tip>
+  The Benchmark Builder runs snippets multiple times and reports mean execution time and variance, giving a statistically meaningful comparison rather than a single run.
+</Tip>

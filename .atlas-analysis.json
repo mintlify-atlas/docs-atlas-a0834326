@@ -1,0 +1,67 @@
+{
+  "projectType": "saas",
+  "projectName": "IT Tools",
+  "projectDescription": "A collection of 80+ handy online tools for developers, covering crypto, converters, networking, text processing, and more — with a clean UX and self-hosting support.",
+  "theme": "palm",
+  "primaryColor": "#18a158",
+  "lightColor": "#1c1c1c",
+  "darkColor": "#296a6c",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "self-hosting"
+            ]
+          },
+          {
+            "group": "Tools",
+            "pages": [
+              "tools/crypto",
+              "tools/converters",
+              "tools/web",
+              "tools/network",
+              "tools/text",
+              "tools/development",
+              "tools/math-and-measurement",
+              "tools/images-and-media"
+            ]
+          },
+          {
+            "group": "Contributing",
+            "pages": [
+              "contributing/overview",
+              "contributing/adding-a-tool",
+              "contributing/project-structure"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "80+ developer tools covering crypto, encoding, networking, text processing, and more",
+    "Favorites system to bookmark frequently used tools",
+    "Fuzzy search across all tools",
+    "Self-hostable via Docker with a single command",
+    "PWA support for offline usage",
+    "Keyboard-friendly navigation and clean UX",
+    "Internationalization (i18n) support",
+    "Dark and light theme support"
+  ],
+  "publicApiSurface": [
+    "defineTool(tool: Tool) — register a new tool definition",
+    "toolsByCategory: ToolCategory[] — all tools grouped by category",
+    "tools: Tool[] — flat list of all tools",
+    "toolsWithCategory: ToolWithCategory[] — tools with their category name",
+    "Tool interface: { name, path, description, keywords, component, icon, redirectFrom?, isNew, createdAt? }",
+    "ToolCategory interface: { name, components }",
+    "pnpm run script:create:tool <tool-name> — scaffold a new tool",
+    "Docker image: corentinth/it-tools:latest",
+    "GitHub Packages image: ghcr.io/corentinth/it-tools:latest"
+  ]
+}

@@ -1,0 +1,100 @@
+---
+title: "How to contribute to the open-source IT Tools repo"
+description: "Set up a local dev environment with Node.js and pnpm, run unit and e2e tests, configure VSCode with Volar and ESLint, and submit your contribution."
+---
+
+IT Tools is an open-source project and welcomes contributions of all kinds — whether that's fixing a bug, improving an existing tool, or building a brand-new utility. This page walks you through everything you need to get a working development environment, run the test suite, and start contributing.
+
+## Prerequisites
+
+Before you begin, make sure you have the following installed:
+
+- **Node.js** 18 or later
+- **pnpm** 9.11.0 or later (`npm install -g pnpm`)
+
+The project uses `pnpm` as its package manager. Using `npm` or `yarn` directly is not supported and may produce inconsistent results.
+
+## Getting started
+
+<Steps>
+  <Step title="Fork and clone the repository">
+    Fork the [CorentinTh/it-tools](https://github.com/CorentinTh/it-tools) repository on GitHub, then clone your fork locally:
+
+    ```bash
+    git clone https://github.com/<your-username>/it-tools.git
+    cd it-tools
+    ```
+  </Step>
+
+  <Step title="Install dependencies">
+    Install all project dependencies using pnpm:
+
+    ```bash
+    pnpm install
+    ```
+  </Step>
+
+  <Step title="Start the development server">
+    Launch the Vite dev server with hot-module replacement:
+
+    ```bash
+    pnpm dev
+    ```
+
+    The app will be available at `http://localhost:5173` by default.
+  </Step>
+
+  <Step title="Run the test suite">
+    Run the Vitest unit tests to confirm everything is working:
+
+    ```bash
+    pnpm test
+    ```
+  </Step>
+</Steps>
+
+## Available scripts
+
+| Command | Description |
+|---|---|
+| `pnpm dev` | Start the Vite development server with HMR |
+| `pnpm build` | Type-check with `vue-tsc` and produce a production build |
+| `pnpm test` | Run unit tests with Vitest |
+| `pnpm test:e2e` | Run end-to-end tests with Playwright |
+| `pnpm lint` | Lint source files with ESLint |
+| `pnpm run script:create:tool` | Scaffold a new tool with all required boilerplate files |
+
+## IDE setup
+
+The recommended editor is [VSCode](https://code.visualstudio.com/). Install the following extensions for the best experience:
+
+- [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) — Vue 3 language support (disable Vetur if installed)
+- [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin) — `.vue` file type awareness in TypeScript
+- [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) — lint-on-save integration
+- [i18n Ally](https://marketplace.visualstudio.com/items?itemName=lokalise.i18n-ally) — inline previews of translation keys
+
+Add the following to your `.vscode/settings.json` in the project root:
+
+```json
+{
+  "editor.formatOnSave": false,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": true
+  },
+  "i18n-ally.localesPaths": ["locales", "src/tools/*/locales"],
+  "i18n-ally.keystyle": "nested"
+}
+```
+
+<Tip>
+  For better TypeScript performance with `.vue` files, enable **Volar Take Over Mode**:
+  1. Open the VSCode command palette and run `Extensions: Show Built-in Extensions`.
+  2. Find **TypeScript and JavaScript Language Features**, right-click it, and select **Disable (Workspace)**.
+  3. Run `Developer: Reload Window` from the command palette to apply the change.
+
+  This lets Volar handle all TypeScript language services in the workspace instead of the built-in extension, which is faster and more accurate for Vue 3 projects.
+</Tip>
+
+## License
+
+IT Tools is released under the [GNU General Public License v3.0 (GPL-3.0)](https://github.com/CorentinTh/it-tools/blob/main/LICENSE). By contributing, you agree that your changes will be distributed under the same license.

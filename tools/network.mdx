@@ -1,0 +1,73 @@
+---
+title: "Network and IP address utility tools in IT Tools app"
+description: "IPv4 subnet calculator, address and range converter, MAC address lookup and generator, and an RFC 4193-compliant IPv6 ULA generator — all client-side."
+---
+
+IT Tools includes six network utilities for working with IP addressing, subnetting, and hardware identifiers. From calculating subnet boundaries to generating RFC 4193-compliant IPv6 ULA prefixes, these tools run entirely in the browser with no data sent to any server.
+
+<Note>
+  All network tools are client-side only. IP addresses and MAC addresses you enter are never transmitted over the network.
+</Note>
+
+## Tools
+
+<CardGroup cols={2}>
+  <Card title="IPv4 subnet calculator" icon="router">
+    Parse an IPv4 CIDR block and display the network address, broadcast address, subnet mask, wildcard mask, host range, network size, and IP class. Navigate to the previous or next subnet block with one click.
+  </Card>
+  <Card title="IPv4 address converter" icon="binary">
+    Convert an IPv4 address between its dotted-decimal, decimal, hexadecimal, binary, and IPv6-mapped representations.
+  </Card>
+  <Card title="IPv4 range expander" icon="unfold-more">
+    Given a start and end IPv4 address, calculate the smallest valid CIDR subnet that covers the entire range, along with its CIDR notation.
+  </Card>
+  <Card title="MAC address lookup" icon="devices">
+    Look up the vendor and manufacturer registered to the OUI (Organizationally Unique Identifier) portion of a MAC address using the bundled OUI database.
+  </Card>
+  <Card title="MAC address generator" icon="devices">
+    Generate one or more random MAC addresses with an optional prefix. Choose uppercase or lowercase output and a separator style (colon, hyphen, or dot).
+  </Card>
+  <Card title="IPv6 ULA generator" icon="building-factory">
+    Generate locally-scoped, non-routable IPv6 Unique Local Addresses (ULA) for private networks according to RFC 4193, with a random or user-supplied Global ID.
+  </Card>
+</CardGroup>
+
+---
+
+## Examples
+
+### IPv4 subnet calculator
+
+Enter an address in CIDR notation such as `192.168.1.0/24` to get the full breakdown:
+
+| Field                  | Value                       |
+| ---------------------- | --------------------------- |
+| Netmask                | 192.168.1.0/24              |
+| Network address        | 192.168.1.0                 |
+| Network mask           | 255.255.255.0               |
+| Network mask in binary | 11111111.11111111.11111111.00000000 |
+| CIDR notation          | /24                         |
+| Wildcard mask          | 0.0.0.255                   |
+| Network size           | 256                         |
+| First address          | 192.168.1.1                 |
+| Last address           | 192.168.1.254               |
+| Broadcast address      | 192.168.1.255               |
+| IP class               | C                           |
+
+Use the **Previous block** and **Next block** buttons to step through adjacent `/24` subnets (e.g. `192.168.2.0/24`, `192.168.3.0/24`) without re-typing the address.
+
+---
+
+### MAC address lookup
+
+The tool uses the [`oui-data`](https://www.npmjs.com/package/oui-data) npm package, which bundles the IEEE OUI registry. Only the first three octets (the OUI prefix) of the entered MAC address are checked against the registry — the last three octets (the device-specific portion) are never used for the lookup.
+
+```
+Input MAC:  3C:22:FB:12:34:56
+OUI prefix: 3C22FB
+Vendor:     Apple, Inc.
+```
+
+<Tip>
+  If a MAC address returns "Unknown vendor", the OUI may belong to a locally-administered address range, a recently registered vendor not yet in the bundled dataset, or a spoofed/randomized address (common on modern mobile devices).
+</Tip>

@@ -1,0 +1,108 @@
+---
+title: "Crypto and security tools inside IT Tools platform"
+description: "Hash text with MD5/SHA, generate UUIDs and ULIDs, bcrypt passwords, create RSA key pairs, compute HMACs, and check PDF signatures in the browser."
+---
+
+IT Tools groups eleven cryptography and security utilities under the **Crypto** category. Every operation — hashing, encryption, key generation, token creation — runs entirely inside your browser using the Web Crypto API and trusted open-source libraries. Nothing you type or upload leaves your machine.
+
+<Note>
+  All crypto operations in IT Tools are **client-side only**. No data is transmitted to any server. You can verify this by running IT Tools offline or inspecting network traffic.
+</Note>
+
+## Tools
+
+<CardGroup cols={2}>
+  <Card title="Token generator" icon="shuffle">
+    Generate cryptographically random strings of any length. Choose any combination of uppercase letters, lowercase letters, digits, and symbols — useful for API keys, session tokens, and one-time passwords.
+  </Card>
+  <Card title="Hash text" icon="eye-off">
+    Hash a string with MD5, SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, SHA-3, or RIPEMD-160. Output is shown simultaneously in all algorithms so you can compare digests side-by-side. Supports hex, Base64, Base64url, and binary encoding.
+  </Card>
+  <Card title="Bcrypt" icon="lock-square">
+    Hash a plaintext password with bcrypt and verify whether a plaintext string matches a stored bcrypt hash. Configure the number of salt rounds to balance security and performance.
+  </Card>
+  <Card title="UUIDs generator" icon="fingerprint">
+    Generate one or many Universally Unique Identifiers at once. Supports NIL, v1 (time-based), v3 (namespace/MD5), v4 (random), and v5 (namespace/SHA-1) variants. For v3 and v5 you can supply a custom namespace UUID and name.
+  </Card>
+  <Card title="ULID generator" icon="sort-descending-numbers">
+    Generate Universally Unique Lexicographically Sortable Identifiers (ULIDs). ULIDs encode a millisecond-precision timestamp in the first 10 characters, making them naturally sortable — a useful alternative to UUID v4 in database primary keys.
+  </Card>
+  <Card title="Encrypt / decrypt text" icon="lock">
+    Symmetrically encrypt and decrypt text using AES, TripleDES, Rabbit, or RC4. Provide a passphrase and the tool produces ciphertext you can safely store or transmit, then decrypts it again with the same passphrase.
+  </Card>
+  <Card title="BIP39 passphrase generator" icon="align-justified">
+    Generate a BIP39 mnemonic phrase from random entropy or from an existing mnemonic. Derive the corresponding passphrase (seed), or convert an existing passphrase back to its mnemonic. Supports multiple word-list lengths.
+  </Card>
+  <Card title="HMAC generator" icon="text-fields">
+    Compute a Hash-based Message Authentication Code (HMAC) from a message and a secret key. Supports the same digest algorithms as the hash tool: MD5, SHA-1, SHA-224, SHA-256, SHA-384, SHA-512, SHA-3, and RIPEMD-160.
+  </Card>
+  <Card title="RSA key pair generator" icon="certificate">
+    Generate a new random RSA private/public key pair and download each as a PEM-encoded file. Set the key size to any multiple of 8 between 256 and 16384 bits (default: 2048).
+  </Card>
+  <Card title="Password strength analyser" icon="form-textbox-password">
+    Analyse the strength of a password entirely on-device. Reports entropy, estimated crack times against different attack scenarios (online, offline with various hashing algorithms such as MD5, bcrypt, and Argon2), and provides actionable feedback.
+  </Card>
+  <Card title="PDF signature checker" icon="file-certificate-outline">
+    Upload a PDF and verify its embedded digital signatures. Displays whether each signature is valid, which portion of the document it covers, and whether the document has been modified since signing.
+  </Card>
+</CardGroup>
+
+## Usage examples
+
+### Hash text
+
+Paste any string and the tool instantly displays the digest for every supported algorithm.
+
+```
+Input:  Hello, world!
+
+MD5     6cd3556deb0da54bca060b4c39479839
+SHA1    943a702d06f34599aee1f8da8ef9f7296031d699
+SHA256  315f5bdb76d078c43b8ac0064e4a0164612b1fce77c869345bfc94c75894edd3
+SHA512  c1527cd893c124773d811911970c8fe6e857d6df5dc9226bd8a160614f2142f6
+        6adf7f7b4b...
+```
+
+Output encoding can be switched to Base64, Base64url, or binary without re-entering the input.
+
+### UUID generator
+
+Select a version, set the quantity, and click **Refresh** to generate a new batch. The entire output is copyable with one click.
+
+```
+Version: v4  |  Quantity: 5
+
+f47ac10b-58cc-4372-a567-0e02b2c3d479
+550e8400-e29b-41d4-a716-446655440000
+6ba7b810-9dad-11d1-80b4-00c04fd430c8
+1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed
+9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d
+```
+
+For v3 and v5, select a standard namespace (DNS, URL, OID, X500) or enter a custom namespace UUID, then supply a name; the output is deterministic for the same inputs.
+
+### JWT parser
+
+Paste a JWT token and the tool decodes and displays the header, payload, and signature sections. Note that the JWT parser lives in the **Web** category in IT Tools.
+
+```
+Input token (example):
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9
+.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ
+.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c
+
+Header:
+{
+  "alg": "HS256",
+  "typ": "JWT"
+}
+
+Payload:
+{
+  "sub": "1234567890",
+  "name": "John Doe",
+  "iat": 1516239022
+}
+```
+
+The tool displays human-readable dates for `iat`, `exp`, and `nbf` claims automatically. It does **not** verify the signature — it only decodes the payload.

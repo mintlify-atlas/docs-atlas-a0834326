@@ -1,0 +1,163 @@
+---
+title: "How to add a new tool to IT Tools open-source code"
+description: "Use the create-tool scaffold script to generate boilerplate, implement the Vue component and service logic, then register the tool in the right category."
+---
+
+Every tool in IT Tools follows the same file structure and registration pattern, making it straightforward to add new ones. A scaffolding script generates all required boilerplate so you can focus on the actual implementation.
+
+## Full workflow
+
+<Steps>
+  <Step title="Scaffold the tool files">
+    Run the create-tool script with your chosen tool name (use kebab-case):
+
+    ```bash
+    pnpm run script:create:tool my-tool-name
+    ```
+
+    This creates a directory at `src/tools/my-tool-name/` containing the following files:
+
+    | File | Purpose |
+    |---|---|
+    | `my-tool-name.vue` | Vue component — the tool's UI |
+    | `index.ts` | Tool metadata and `defineTool()` registration |
+    | `my-tool-name.service.ts` | Business logic (pure functions, no Vue) |
+    | `my-tool-name.service.test.ts` | Vitest unit tests for the service |
+    | `my-tool-name.e2e.spec.ts` | Playwright end-to-end tests |
+
+    The script also inserts an import statement for the new tool into `src/tools/index.ts` automatically.
+  </Step>
+
+  <Step title="Implement the Vue component">
+    Open `my-tool-name.vue` and build your tool's UI. The scaffold generates a minimal template to start from:
+
+    ```vue
+    <template>
+      <div>
+        Lorem ipsum
+      </div>
+    </template>
+
+    <script setup lang="ts">
+
+    </script>
+
+    <style lang="less" scoped>
+    </style>
+    ```
+
+    Replace the placeholder content with your actual component. Import business logic from the `.service.ts` file, and use composables such as `useCopy` (clipboard) and `useQueryParam` (URL state) as needed.
+  </Step>
+
+  <Step title="Fill in the defineTool() call">
+    Open `src/tools/my-tool-name/index.ts` and complete the `defineTool()` call with the correct metadata. The scaffold pre-fills `name`, `path`, `keywords`, and `createdAt` based on the tool name you provided:
+
+    ```ts
+    import { ArrowsShuffle } from '@vicons/tabler';
+    import { defineTool } from '../tool';
+
+    export const tool = defineTool({
+      name: 'My Tool Name',
+      path: '/my-tool-name',
+      description: 'A short description shown in search results and the tool card.',
+      keywords: ['my', 'tool', 'name'],
+      component: () => import('./my-tool-name.vue'),
+      icon: ArrowsShuffle,
+      createdAt: new Date('2024-11-01'),
+    });
+    ```
+
+    Replace `ArrowsShuffle` with an appropriate icon from [`@vicons/tabler`](https://www.npmjs.com/package/@vicons/tabler) or [`@vicons/material`](https://www.npmjs.com/package/@vicons/material).
+
+    #### `defineTool()` signature
+
+    ```ts
+    export function defineTool(tool: WithOptional<Tool, 'isNew'>): Tool
+    ```
+
+    #### `Tool` interface
+
+    ```ts
+    export interface Tool {
+      name: string
+      path: string
+      description: string
+      keywords: string[]
+      component: () => Promise<Component>
+      icon: Component
+      redirectFrom?: string[]
+      isNew: boolean
+      createdAt?: Date
+    }
+    ```
+
+    The `isNew` field is computed automatically — you do not set it manually. If `createdAt` is provided, `isNew` is `true` for the two weeks immediately after that date, which causes a **New** badge to appear on the tool card.
+  </Step>
+
+  <Step title="Register the tool in the correct category">
+    Open `src/tools/index.ts` and add the imported tool to the appropriate category in `toolsByCategory`. The script already added the import at the top of the file; you only need to place the tool variable in the right `components` array:
+
+    ```ts
+    // The import is already present — added by the scaffold script:
+    import { tool as myToolName } from './my-tool-name';
+
+    export const toolsByCategory: ToolCategory[] = [
+      {
+        name: 'Development', // choose the right category
+        components: [
+          // ...existing tools...
+          myToolName, // add your tool here
+        ],
+      },
+      // ...
+    ];
+    ```
+
+    The available categories are: **Crypto**, **Converter**, **Web**, **Images and videos**, **Development**, **Network**, **Math**, **Measurement**, **Text**, and **Data**.
+  </Step>
+
+  <Step title="Write unit tests">
+    Open `my-tool-name.service.test.ts` and write Vitest tests for the functions in your `.service.ts` file. The scaffold provides a commented-out template:
+
+    ```ts
+    import { expect, describe, it } from 'vitest';
+    import { myFunction } from './my-tool-name.service';
+
+    describe('my-tool-name', () => {
+      it('does what it should', () => {
+        expect(myFunction('input')).toEqual('expected output');
+      });
+    });
+    ```
+
+    Run tests with `pnpm test` to confirm they pass.
+  </Step>
+</Steps>
+
+## Real-world example: hash-text
+
+The `hash-text` tool is a good reference for a complete, production-quality implementation. Its `index.ts` uses the i18n system for the tool name and description:
+
+```ts
+import { EyeOff } from '@vicons/tabler';
+import { defineTool } from '../tool';
+import { translate } from '@/plugins/i18n.plugin';
+
+export const tool = defineTool({
+  name: translate('tools.hash-text.title'),
+  path: '/hash-text',
+  description: translate('tools.hash-text.description'),
+  keywords: [
+    'hash', 'digest', 'crypto', 'security', 'text',
+    'MD5', 'SHA1', 'SHA256', 'SHA224', 'SHA512',
+    'SHA384', 'SHA3', 'RIPEMD160',
+  ],
+  component: () => import('./hash-text.vue'),
+  icon: EyeOff,
+  redirectFrom: ['/hash'],
+});
+```
+
+<Note>
+  Tool names and descriptions can be plain strings or i18n translation keys resolved via the `translate()` helper. If your tool only targets English, a plain string is sufficient. To support additional languages, add translation files under `src/tools/<tool-name>/locales/` and use `translate()` as shown above.
+</Note>

@@ -1,0 +1,119 @@
+---
+title: "Developer productivity tools in the IT Tools suite"
+description: "Format JSON, SQL, XML, and YAML; test regex; build crontab expressions; compute chmod values; convert docker run commands to docker-compose files."
+---
+
+IT Tools bundles a broad set of development utilities that developers reach for constantly—formatting messy data payloads, understanding a cron expression, converting a `docker run` one-liner into a proper Compose file, or looking up a regex pattern. All tools run client-side, so nothing you paste leaves your machine.
+
+<CardGroup cols={2}>
+  <Card title="Git Cheatsheet" icon="brand-git">
+    Quick reference for the most common Git commands, including force-push, rebase, reset, and amend workflows.
+  </Card>
+  <Card title="Random Port Generator" icon="server">
+    Generate random port numbers outside the well-known range (0–1023), avoiding conflicts with reserved system services.
+  </Card>
+  <Card title="Crontab Generator" icon="alarm">
+    Validate and generate cron expressions, and get a human-readable description of any cron schedule.
+  </Card>
+  <Card title="JSON Prettify and Format" icon="braces">
+    Prettify and format a JSON string into a readable, indented structure with syntax highlighting.
+  </Card>
+  <Card title="JSON Minify" icon="braces">
+    Minify and compress JSON by stripping all unnecessary whitespace, ideal for payloads and config files.
+  </Card>
+  <Card title="JSON to CSV" icon="list">
+    Convert a JSON array to CSV format with automatic header detection from the object keys.
+  </Card>
+  <Card title="SQL Prettify and Format" icon="database">
+    Format and prettify SQL queries. Supports BigQuery, MySQL, PostgreSQL, MariaDB, SQL Server, Oracle PL/SQL, and more.
+  </Card>
+  <Card title="Chmod Calculator" icon="file-invoice">
+    Compute Unix file permission values interactively. Toggle read, write, and execute bits for owner, group, and public to get the octal value and `chmod` command.
+  </Card>
+  <Card title="Docker Run to Docker Compose Converter" icon="brand-docker">
+    Transform a `docker run` command into a ready-to-use `docker-compose.yml` file.
+  </Card>
+  <Card title="XML Formatter" icon="code">
+    Prettify XML into a friendly, human-readable indented format.
+  </Card>
+  <Card title="YAML Prettify and Format" icon="align-justified">
+    Prettify a YAML string into a clean, human-readable format.
+  </Card>
+  <Card title="Email Normalizer" icon="mail">
+    Normalize email addresses to a standard format for easier comparison, deduplication, and data cleaning.
+  </Card>
+  <Card title="Regex Tester" icon="language">
+    Test regular expressions against sample text and see all matches highlighted in real time.
+  </Card>
+  <Card title="Regex Cheatsheet" icon="brand-javascript">
+    A JavaScript regex quick-reference covering character classes, anchors, quantifiers, groups, and flags.
+  </Card>
+</CardGroup>
+
+## Docker Run to Docker Compose conversion
+
+Paste a `docker run` command and the converter produces a valid `docker-compose.yml` in one step.
+
+<CodeGroup>
+  ```bash docker run command
+  docker run -p 80:80 \
+    -v /var/run/docker.sock:/tmp/docker.sock:ro \
+    --restart always \
+    --log-opt max-size=1g \
+    nginx
+  ```
+
+  ```yaml docker-compose.yml
+  version: '3'
+  services:
+    nginx:
+      image: nginx
+      ports:
+        - 80:80
+      restart: always
+      volumes:
+        - /var/run/docker.sock:/tmp/docker.sock:ro
+      logging:
+        options:
+          max-size: 1g
+  ```
+</CodeGroup>
+
+The tool warns you if any flags cannot be represented in Compose format.
+
+## Crontab syntax reference
+
+The Crontab Generator parses and validates cron expressions, and translates them into plain English. A standard cron expression has five fields:
+
+```
+┌──────────── minute (0 - 59)
+│ ┌────────── hour (0 - 23)
+│ │ ┌──────── day of month (1 - 31)
+│ │ │ ┌────── month (1 - 12)
+│ │ │ │ ┌──── day of week (0 - 6, Sunday = 0)
+│ │ │ │ │
+* * * * *  command
+```
+
+| Expression | Human-readable meaning |
+|---|---|
+| `0 9 * * 1` | Every Monday at 09:00 |
+| `*/10 * * * *` | Every 10 minutes |
+| `0 0 1 * *` | At midnight on the first day of every month |
+| `@daily` | Once a day at midnight (alias for `0 0 * * *`) |
+
+## Chmod octal notation
+
+The Chmod Calculator uses a checkbox grid for owner, group, and public to compute the octal permission value. Each permission bit has a fixed numeric weight:
+
+| Bit | Value |
+|---|---|
+| Read | 4 |
+| Write | 2 |
+| Execute | 1 |
+
+Setting read and write for the owner, and read-only for group and public, produces `644`. The tool displays both the octal value and the equivalent symbolic representation (e.g., `rw-r--r--`) alongside the ready-to-run `chmod` command.
+
+<Note>
+  The tool also supports the optional seconds field in cron expressions for finer-grained scheduling.
+</Note>

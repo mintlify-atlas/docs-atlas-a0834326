@@ -1,0 +1,65 @@
+---
+title: "Text generation and manipulation tools in IT Tools"
+description: "Generate lorem ipsum, compare text diffs, pick emojis, render ASCII art, obfuscate strings, create numeronyms like i18n, and count text statistics."
+---
+
+IT Tools includes a suite of text-focused utilities that cover the full range of everyday text tasks for developers and writers. Whether you need realistic filler content for a UI mockup, a side-by-side diff of two documents, a quick character count, or a fun ASCII art banner, these tools work entirely in the browser with no data sent to a server.
+
+<CardGroup cols={2}>
+  <Card title="Lorem Ipsum Generator" icon="align-justified">
+    Generate placeholder text commonly used to demonstrate the visual form of a document or typeface without relying on meaningful content.
+  </Card>
+  <Card title="Text Statistics" icon="file-text">
+    Get detailed information about a block of text: character count, word count, sentence count, and size in bytes.
+  </Card>
+  <Card title="Emoji Picker" icon="mood-smile">
+    Browse, search, and copy emojis with one click. Also shows the Unicode code point and shortcode for each emoji.
+  </Card>
+  <Card title="String Obfuscator" icon="eye-off">
+    Obfuscate a string—such as a secret, IBAN, or API token—so it can be shared or logged without exposing its full content.
+  </Card>
+  <Card title="Text Diff" icon="file-diff">
+    Compare two blocks of text side-by-side and highlight every addition, deletion, and unchanged line between them.
+  </Card>
+  <Card title="Numeronym Generator" icon="numbers">
+    Convert words into their numeronym abbreviations, where the count of omitted letters replaces the middle characters.
+  </Card>
+  <Card title="ASCII Art Text Generator" icon="artboard">
+    Render any text as ASCII art using a selection of fonts and styles, ready to paste into a README or terminal banner.
+  </Card>
+</CardGroup>
+
+## Numeronym generation
+
+A numeronym replaces the letters between the first and last character of a word with the count of those letters. This convention is widely used in the software industry for long technical terms.
+
+| Input word | Numeronym |
+|---|---|
+| `internationalization` | `i18n` |
+| `accessibility` | `a11y` |
+| `localization` | `l10n` |
+| `Kubernetes` | `K8s` |
+
+Enter any word into the Numeronym Generator and it produces the abbreviated form instantly.
+
+## Text diff example
+
+The Text Diff tool highlights every change between two strings using color-coded output: additions appear in green and deletions in red, with unchanged lines shown in the default color.
+
+<CodeGroup>
+  ```text Original
+  The quick brown fox jumps over the lazy dog.
+  Pack my box with five dozen liquor jugs.
+  ```
+
+  ```text Modified
+  The quick brown fox leaps over the lazy cat.
+  Pack my box with five dozen liquor jugs.
+  ```
+</CodeGroup>
+
+The diff view would mark `jumps` as deleted and `leaps` as added, and `dog` as deleted with `cat` as added, leaving the second sentence untouched.
+
+<Tip>
+  All text processing happens locally in your browser. No text you enter is transmitted to any external server.
+</Tip>

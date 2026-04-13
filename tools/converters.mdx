@@ -1,0 +1,134 @@
+---
+title: "Data and format converter tools inside IT Tools now"
+description: "Convert between JSON, YAML, TOML, XML, Markdown, and Base64. Also covers date formats, integer bases, color spaces, and text case transformations."
+---
+
+IT Tools' **Converter** category contains twenty tools for translating data between formats without leaving your browser. Whether you need to massage config files between YAML and TOML, encode a binary asset as Base64, convert a hex colour to HSL, or simply reformat a list, each converter works entirely client-side with a live preview as you type.
+
+## Tools
+
+<CardGroup cols={2}>
+  <Card title="Date-time converter" icon="calendar">
+    Convert a date and time between ISO 8601, UTC, Unix timestamps (seconds and milliseconds), and a range of human-readable formats. Useful for decoding epoch values from logs and API responses.
+  </Card>
+  <Card title="Integer base converter" icon="arrows-left-right">
+    Convert any integer between decimal, binary, octal, hexadecimal, and other bases up to base 64. All representations update simultaneously as you type.
+  </Card>
+  <Card title="Roman numeral converter" icon="letter-x">
+    Convert between Arabic integers and Roman numerals (I, V, X, L, C, D, M) in both directions. Covers the standard range used in classical notation.
+  </Card>
+  <Card title="Base64 string encoder/decoder" icon="file-digit">
+    Encode a plain-text string to Base64 or decode a Base64 string back to plain text. Equivalent to the browser's built-in `btoa` / `atob` functions but with a convenient copy button and support for URL-safe Base64.
+  </Card>
+  <Card title="Base64 file converter" icon="file-digit">
+    Upload any file — image, PDF, binary — and get its Base64-encoded representation as a data URI or a raw Base64 string. Also converts a Base64 string back to a downloadable file.
+  </Card>
+  <Card title="Color converter" icon="palette">
+    Convert colours between hex (#rrggbb), RGB, HSL, and CSS named colours. All formats update in sync when you edit any one of them, and a colour preview is shown alongside.
+  </Card>
+  <Card title="Case converter" icon="letter-case-toggle">
+    Transform a string between camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE, dot.case, Header-Case, sentence case, and more — all in a single view.
+  </Card>
+  <Card title="Text to NATO alphabet" icon="speakerphone">
+    Spell out any text using the NATO phonetic alphabet (Alpha, Bravo, Charlie…). Handy for dictating codes, serial numbers, or email addresses over the phone without ambiguity.
+  </Card>
+  <Card title="Text to ASCII binary" icon="binary">
+    Convert text to its ASCII binary representation (e.g. `Hello` → `01001000 01100101 01101100 01101100 01101111`) and decode binary back to text.
+  </Card>
+  <Card title="Text to Unicode" icon="text-wrap">
+    Convert text to Unicode code points (e.g. `A` → `U+0041`) and parse Unicode escape sequences back to readable text.
+  </Card>
+  <Card title="YAML to JSON converter" icon="align-justified">
+    Paste YAML and get well-formatted JSON output instantly. The converter handles multi-document YAML files and preserves types (strings, numbers, booleans, nulls, arrays, objects).
+  </Card>
+  <Card title="YAML to TOML" icon="align-justified">
+    Parse a YAML document and emit the equivalent TOML representation, with correct section headers, array-of-tables syntax, and type mapping.
+  </Card>
+  <Card title="JSON to YAML converter" icon="braces">
+    Convert JSON to YAML with correct indentation and type preservation. Useful for moving configuration from one tool (e.g. a REST API response) to a YAML-based system.
+  </Card>
+  <Card title="JSON to TOML" icon="braces">
+    Parse a JSON object and produce the equivalent TOML configuration file. Nested objects become TOML sections; arrays of objects become array-of-tables.
+  </Card>
+  <Card title="List converter" icon="list">
+    Process a column of values and apply transformations: sort, reverse, deduplicate, add a prefix or suffix, change case, or truncate each item. Output updates live as you configure each option.
+  </Card>
+  <Card title="TOML to JSON" icon="code-brackets">
+    Parse a TOML configuration file and output the equivalent JSON object. Supports all TOML value types including dates, inline tables, and arrays of tables.
+  </Card>
+  <Card title="TOML to YAML" icon="code-brackets">
+    Convert TOML to YAML. Useful when migrating configuration between tools that prefer different formats (e.g. Cargo.toml content to a YAML CI pipeline).
+  </Card>
+  <Card title="XML to JSON" icon="braces">
+    Convert an XML document to a JSON representation. Attributes and text nodes are mapped to JSON keys following a consistent convention.
+  </Card>
+  <Card title="JSON to XML" icon="braces">
+    Convert a JSON object to an XML document. Useful for integrating modern JSON-based APIs with legacy XML-based systems or SOAP services.
+  </Card>
+  <Card title="Markdown to HTML" icon="markdown">
+    Render Markdown to HTML and preview the result. The output HTML can be copied directly or printed as a PDF via the browser's print dialog.
+  </Card>
+</CardGroup>
+
+## Usage examples
+
+### JSON ↔ YAML conversion
+
+Both the **JSON to YAML converter** and **YAML to JSON converter** perform live conversion as you type.
+
+<CodeGroup>
+
+```json JSON input
+{
+  "server": {
+    "host": "localhost",
+    "port": 8080,
+    "tls": true
+  },
+  "database": {
+    "url": "postgres://user:pass@db:5432/myapp",
+    "pool_size": 10
+  },
+  "features": ["auth", "metrics", "tracing"]
+}
+```
+
+```yaml YAML output
+server:
+  host: localhost
+  port: 8080
+  tls: true
+database:
+  url: 'postgres://user:pass@db:5432/myapp'
+  pool_size: 10
+features:
+  - auth
+  - metrics
+  - tracing
+```
+
+</CodeGroup>
+
+The reverse direction works the same way: paste the YAML into **YAML to JSON converter** and get the formatted JSON back immediately.
+
+### Base64 encoding and decoding
+
+The **Base64 string encoder/decoder** converts text in both directions with one click.
+
+<CodeGroup>
+
+```text Plain text input
+Hello from IT Tools! Special chars: <>&"
+```
+
+```text Base64 encoded output
+SGVsbG8gZnJvbSBJVCBUb29scyEgU3BlY2lhbCBjaGFyczogPD4mIg==
+```
+
+</CodeGroup>
+
+To decode, paste the Base64 string into the decoder field and the original text appears instantly. For files and images use the **Base64 file converter** instead — it accepts a file upload and returns a `data:` URI or raw Base64 you can embed directly in HTML or CSS.
+
+<Tip>
+  Use the **Base64 file converter** to inline small images into HTML emails or CSS stylesheets without an external HTTP request: upload the image, copy the `data:image/png;base64,...` URI, and paste it into your `src` or `background-image` attribute.
+</Tip>

@@ -1,0 +1,125 @@
+---
+title: "IT Tools codebase layout and architecture overview"
+description: "Explore the Vue 3 and TypeScript directory layout, the defineTool registration pattern, key composables for clipboard and URL state, and the Vite build."
+---
+
+IT Tools is a Vue 3 single-page application built with TypeScript and Vite. The codebase is organized so that each tool is entirely self-contained in its own directory, and a central registry connects tools to categories and routes. Understanding this structure makes it easy to add, modify, or debug any part of the project.
+
+## Directory layout
+
+```
+src/
+├── tools/                        # All tool implementations
+│   ├── <tool-name>/
+│   │   ├── index.ts              # Tool metadata & defineTool() call
+│   │   ├── <tool-name>.vue       # Vue component — the tool's UI
+│   │   ├── <tool-name>.service.ts        # Pure business logic
+│   │   └── <tool-name>.service.test.ts   # Vitest unit tests
+│   ├── index.ts                  # Category registry (toolsByCategory)
+│   ├── tool.ts                   # defineTool() helper function
+│   └── tools.types.ts            # Tool and ToolCategory interfaces
+├── components/                   # Shared UI components (InputCopyable, etc.)
+├── composable/                   # Reusable Vue composables
+├── layouts/                      # Page layout components
+├── pages/                        # File-based route pages
+└── config.ts                     # Application configuration
+```
+
+Each tool directory is fully self-contained. The `.vue` file owns the UI, the `.service.ts` file contains pure functions that can be imported and tested in isolation, and `index.ts` exports a single `tool` constant that registers the tool with the rest of the app.
+
+## Tool registration pattern
+
+Tools are registered through a three-layer chain:
+
+1. **`defineTool()` in `src/tools/tool.ts`** — accepts a `Tool` object (minus `isNew`, which is derived), computes `isNew` from `createdAt`, and returns the complete `Tool` value.
+
+2. **`toolsByCategory` in `src/tools/index.ts`** — an array of `ToolCategory` objects. Each category has a `name` and a `components` array of `Tool` values. Adding your tool to a category is all that is needed to make it appear in the UI.
+
+3. **Router auto-registration** — the Vue Router configuration iterates over all tools at startup and registers each `tool.path` as a dynamic route pointing to `tool.component` (a lazy-loaded import). No manual route entry is required.
+
+```ts
+// src/tools/tools.types.ts
+export interface Tool {
+  name: string
+  path: string
+  description: string
+  keywords: string[]
+  component: () => Promise<Component>  // lazy-loaded Vue component
+  icon: Component
+  redirectFrom?: string[]              // optional legacy path aliases
+  isNew: boolean                       // auto-computed from createdAt
+  createdAt?: Date
+}
+
+export interface ToolCategory {
+  name: string
+  components: Tool[]
+}
+```
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| UI framework | [Vue 3](https://vuejs.org/) (Composition API, `<script setup>`) |
+| Language | TypeScript 5.2 |
+| Build tool | [Vite](https://vitejs.dev/) 4 |
+| Component library | [Naive UI](https://www.naiveui.com/) |
+| Utility CSS | [UnoCSS](https://unocss.dev/) |
+| Unit testing | [Vitest](https://vitest.dev/) (jsdom environment) |
+| E2E testing | [Playwright](https://playwright.dev/) |
+| Icons | [@vicons/tabler](https://www.npmjs.com/package/@vicons/tabler), [@vicons/material](https://www.npmjs.com/package/@vicons/material) |
+| i18n | [vue-i18n](https://vue-i18n.intlify.dev/) v9 |
+| State & reactivity utilities | [@vueuse/core](https://vueuse.org/) |
+
+Vite is configured with several plugins: `unplugin-auto-import` (auto-imports Vue, VueUse, and vue-router APIs), `unplugin-vue-components` (auto-registers Naive UI and local components), `unplugin-icons` (SVG icon imports), `vite-plugin-pwa` (PWA manifest and service worker), and `@intlify/unplugin-vue-i18n` (compile-time i18n message bundling).
+
+## Key composables
+
+The `src/composable/` directory provides utilities shared across all tools:
+
+**`copy.ts` — clipboard integration**
+
+```ts
+const { copy, isJustCopied } = useCopy({
+  source: myRef,          // reactive value to copy
+  text: 'Copied!',        // toast message shown on success
+});
+```
+
+Wraps `@vueuse/core`'s `useClipboard` and automatically shows a Naive UI success toast when content is copied.
+
+**`queryParams.ts` — URL query string state**
+
+```ts
+// Persist a value in the URL as ?encoding=Hex
+const encoding = useQueryParam<string>({ name: 'encoding', defaultValue: 'Hex' });
+
+// Persist in URL and localStorage simultaneously
+const version = useQueryParamOrStorage<string>({
+  name: 'version',
+  storageName: 'uuid-generator:version',
+  defaultValue: 'v4',
+});
+```
+
+`useQueryParam` syncs a reactive ref to a URL query parameter (supports `string`, `number`, `boolean`, and `object` types). `useQueryParamOrStorage` additionally mirrors the value to `localStorage`, so it survives page refreshes without a query string.
+
+**`validation.ts`** — composable for building form validation rules used by `c-input-text` components.
+
+## Build and test commands
+
+```bash
+pnpm dev          # Development server at http://localhost:5173
+pnpm build        # Type-check (vue-tsc) + production build
+pnpm test         # Unit tests (Vitest, jsdom)
+pnpm test:e2e     # End-to-end tests (Playwright)
+pnpm lint         # ESLint across all .vue, .ts, and .js files
+pnpm typecheck    # vue-tsc type-check only, no emit
+```
+
+The production build runs `vue-tsc --noEmit` before calling Vite, so a TypeScript error will fail the build. The `--max_old_space_size=4096` flag is set for Vite to handle the large bundle produced by all 80+ tools.
+
+<Note>
+  The `pnpm run script:create:tool <name>` command automates the creation of all five boilerplate files for a new tool and inserts the import into `src/tools/index.ts`. You only need to fill in the metadata in `index.ts`, build the Vue component, and place the tool in the right category. See the [Adding a tool](/contributing/adding-a-tool) guide for the full walkthrough.
+</Note>
